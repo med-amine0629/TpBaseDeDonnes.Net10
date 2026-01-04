@@ -1,0 +1,34 @@
+﻿@model List<databasetp.Models.CategoryModel>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h2>Categories</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Libelle</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Count > 0)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.libelle</td>
+                    <td><a asp-action="update" asp-route-id="@item.id">update</a></td>
+                    <td><a asp-action="delete" asp-route-id="@item.id">delete</a></td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="2">No categories found</td>
+            </tr>
+        }
+    </tbody>
+</table>

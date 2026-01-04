@@ -1,0 +1,25 @@
+﻿@model databasetp.Models.CategoryModel
+@{
+    ViewData["Title"] = "update";
+}
+
+<h1>update</h1>
+
+<h4>CategoryVM</h4>
+<hr />
+<form asp-action="update" method="post">
+    <input type="hidden" asp-for="id" />
+
+    <label>Libelle</label>
+    <input asp-for="libelle" class="form-control" />
+    <br />
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+
+<div>
+    <a asp-action="All">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
